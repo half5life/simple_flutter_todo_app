@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'dart:convert';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class Task {
   final String id;
@@ -94,6 +95,29 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage> {
   List<Task> _tasks = [];
+  final TextEditingController _taskController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    _loadTasks();
+  }
+
+  Future<void> _loadTasks() async {
+    final prefs = await SharedPreferences.getInstance();
+    final tasksJson = prefs.getString('tasks');
+    
+    if (tasksJson != null) {
+      try {
+        final List<dynamic> tasksList = json.decode(tasksJson);
+        setState(() {
+          _tasks = tasksList.map((taskJson) => Task.fromJson(taskJson)).toList();
+        });
+      } catch (e) {
+        print('Error loading tasks: $e');
+      }
+    }
+  }
 
 
   @override
