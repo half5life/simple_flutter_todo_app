@@ -1,4 +1,43 @@
 import 'package:flutter/material.dart';
+import 'dart:convert';
+
+class Task {
+  final String id;
+  final String text;
+  final DateTime createdAt;
+
+  Task({
+    required this.id,
+    required this.text,
+    required this.createdAt,
+  });
+
+  // Factory constructor to create a Task from JSON
+  factory Task.fromJson(Map<String, dynamic> json) {
+    return Task(
+      id: json['id'],
+      text: json['text'],
+      createdAt: DateTime.parse(json['createdAt']),
+    );
+  }
+
+  // Convert a Task to JSON
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'text': text,
+      'createdAt': createdAt.toIso8601String(),
+    };
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is Task && runtimeType == other.runtimeType && id == other.id;
+
+  @override
+  int get hashCode => id.hashCode;
+}
 
 void main() {
   runApp(const MyApp());
