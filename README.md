@@ -63,3 +63,5 @@ lib/
 - `_addTask()`: Добавление новой задачи
 - `_deleteTask()`: Удаление задачи
 - `_editTask()`: Редактирование задачи
+
+<img width="486" height="1087" alt="image" src="https://github.com/user-attachments/assets/6c6697ec-f06c-4f7b-8a02-f0c6c12fdb65" />
