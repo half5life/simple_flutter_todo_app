@@ -1,16 +1,65 @@
-# flutter_todo_app
+# Flutter Todo App
 
-A new Flutter project.
+Простое приложение для управления задачами, созданное на Flutter.
 
-## Getting Started
+## Описание
 
-This project is a starting point for a Flutter application.
+Это приложение позволяет:
+- Создавать новые задачи
+- Просматривать список всех задач
+- Редактировать существующие задачи
+- Удалять задачи
+- Сохранять данные локально на устройстве
 
-A few resources to get you started if this is your first Flutter project:
+## Функциональность
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- **CRUD операции**: Полный набор операций Create, Read, Update, Delete
+- **Локальное хранение**: Данные сохраняются с помощью shared_preferences
+- **Material Design**: Современный интерфейс в стиле Material Design
+- **Валидация**: Проверка ввода при добавлении задач
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Установка и запуск
+
+1. Убедитесь, что у вас установлен Flutter SDK
+2. Клонируйте репозиторий:
+   ```bash
+   git clone <repository-url>
+   cd flutter_todo_app
+   ```
+3. Установите зависимости:
+   ```bash
+   flutter pub get
+   ```
+4. Запустите приложение:
+   ```bash
+   flutter run
+   ```
+
+## Используемые технологии
+
+- **Flutter**: Фреймворк для кроссплатформенной разработки
+- **Dart**: Язык программирования
+- **shared_preferences**: Пакет для локального хранения данных
+- **Material Design**: Система дизайна от Google
+
+## Структура проекта
+
+```
+lib/
+└── main.dart          # Основной файл приложения
+```
+
+## Основные компоненты
+
+### Класс Task
+Модель данных для представления задачи:
+- `id`: Уникальный идентификатор
+- `text`: Текст задачи
+- `createdAt`: Время создания
+
+### Основные функции
+- `_loadTasks()`: Загрузка задач из хранилища
+- `_saveTasks()`: Сохранение задач в хранилище
+- `_addTask()`: Добавление новой задачи
+- `_deleteTask()`: Удаление задачи
+- `_editTask()`: Редактирование задачи
