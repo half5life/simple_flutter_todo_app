@@ -150,6 +150,47 @@ class _MyHomePageState extends State<MyHomePage> {
     _saveTasks();
   }
 
+  void _editTask(Task task) {
+    final textController = TextEditingController(text: task.text);
+    
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('Edit Task'),
+          content: TextField(
+            controller: textController,
+            decoration: const InputDecoration(
+              hintText: 'Enter task text',
+              border: OutlineInputBorder(),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text('Cancel'),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                final newText = textController.text.trim();
+                if (newText.isNotEmpty) {
+                  setState(() {
+                    _tasks = _tasks.map((t) => 
+                      t.id == task.id ? Task(id: t.id, text: newText, createdAt: t.createdAt) : t
+                    ).toList();
+                  });
+                  _saveTasks();
+                }
+                Navigator.of(context).pop();
+              },
+              child: const Text('Save'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -189,9 +230,18 @@ class _MyHomePageState extends State<MyHomePage> {
                 return ListTile(
                   title: Text(task.text),
                   subtitle: Text('Created: ${task.createdAt.toString()}'),
-                  trailing: IconButton(
-                    icon: const Icon(Icons.delete, color: Colors.red),
-                    onPressed: () => _deleteTask(task.id),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        icon: const Icon(Icons.edit, color: Colors.blue),
+                        onPressed: () => _editTask(task),
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.delete, color: Colors.red),
+                        onPressed: () => _deleteTask(task.id),
+                      ),
+                    ],
                   ),
                 );
               },
