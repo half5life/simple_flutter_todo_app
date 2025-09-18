@@ -143,6 +143,13 @@ class _MyHomePageState extends State<MyHomePage> {
     _saveTasks();
   }
 
+  void _deleteTask(String taskId) {
+    setState(() {
+      _tasks.removeWhere((task) => task.id == taskId);
+    });
+    _saveTasks();
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -182,6 +189,10 @@ class _MyHomePageState extends State<MyHomePage> {
                 return ListTile(
                   title: Text(task.text),
                   subtitle: Text('Created: ${task.createdAt.toString()}'),
+                  trailing: IconButton(
+                    icon: const Icon(Icons.delete, color: Colors.red),
+                    onPressed: () => _deleteTask(task.id),
+                  ),
                 );
               },
             ),
