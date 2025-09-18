@@ -119,6 +119,30 @@ class _MyHomePageState extends State<MyHomePage> {
     }
   }
 
+  Future<void> _saveTasks() async {
+    final prefs = await SharedPreferences.getInstance();
+    final tasksJson = json.encode(_tasks.map((task) => task.toJson()).toList());
+    await prefs.setString('tasks', tasksJson);
+  }
+
+  void _addTask() {
+    final text = _taskController.text.trim();
+    if (text.isEmpty) return;
+    
+    final newTask = Task(
+      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      text: text,
+      createdAt: DateTime.now(),
+    );
+    
+    setState(() {
+      _tasks.add(newTask);
+    });
+    
+    _taskController.clear();
+    _saveTasks();
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -144,7 +168,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 ),
                 const SizedBox(width: 8),
                 ElevatedButton(
-                  onPressed: () {},
+                  onPressed: _addTask,
                   child: const Text('Add'),
                 ),
               ],
